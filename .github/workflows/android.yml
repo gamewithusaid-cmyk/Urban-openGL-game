@@ -76,6 +76,20 @@ jobs:
       - name: Export debug APK
         run: |
           cd "$PROJECT_DIR"
+          python3 - <<'PYFIX'
+          from pathlib import Path
+          import re
+          p = Path("project.godot")
+          s = p.read_text()
+          key = "textures/vram_compression/import_etc2_astc"
+          if re.search(r"(?m)^" + re.escape(key) + r"\s*=", s):
+              s = re.sub(r"(?m)^" + re.escape(key) + r"\s*=.*$", key + "=true", s)
+          elif "[rendering]" in s:
+              s = s.replace("[rendering]", "[rendering]\n" + key + "=true", 1)
+          else:
+              s += "\n[rendering]\n" + key + "=true\n"
+          p.write_text(s)
+          PYFIX
           godot --headless --editor --import --quit
           godot --headless --verbose --export-debug Android "$GITHUB_WORKSPACE/UrbanOpenWorld.apk"
           test -s "$GITHUB_WORKSPACE/UrbanOpenWorld.apk"
