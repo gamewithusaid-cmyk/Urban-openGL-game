@@ -4,6 +4,7 @@ on:
     paths:
       - 'Urban_OpenGL_Reviewed_Project.zip'
       - '.github/workflows/android.yml'
+      - 'visual_upgrade/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -32,7 +33,8 @@ jobs:
           cp -r /tmp/templates/templates/* ~/.local/share/godot/export_templates/4.3.stable/
       - name: Prepare project
         run: |
-          unzip -q Urban_OpenGL_Reviewed_Project.zip -d /tmp/game
+          cat visual_upgrade/part*.b64 | tr -d '\n\r ' | base64 -d > /tmp/Urban_OpenGL_Reviewed_Project.zip
+          unzip -q /tmp/Urban_OpenGL_Reviewed_Project.zip -d /tmp/game
           PROJECT=$(find /tmp/game -name project.godot -print -quit)
           test -n "$PROJECT"
           echo "PROJECT_DIR=$(dirname "$PROJECT")" >> "$GITHUB_ENV"
