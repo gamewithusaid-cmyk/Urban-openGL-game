@@ -77,7 +77,7 @@ jobs:
         run: |
           cd "$PROJECT_DIR"
           godot --headless --editor --import --quit
-          godot --headless --export-debug Android "$GITHUB_WORKSPACE/UrbanOpenWorld.apk"
+          godot --headless --verbose --export-debug Android "$GITHUB_WORKSPACE/UrbanOpenWorld.apk"
           test -s "$GITHUB_WORKSPACE/UrbanOpenWorld.apk"
       - uses: actions/upload-artifact@v4
         with:
